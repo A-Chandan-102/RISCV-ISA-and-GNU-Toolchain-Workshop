@@ -66,7 +66,7 @@ The slide also shows the instruction-decode logic, where the core recognises opc
 
 ## 2. From Apps to Hardware
 
-![Stopwatch app to hardware](simple_stop_watch_wrt_riscv_.png)
+![Stopwatch app to hardware](simple%20stop%20watch%20wrt%20riscv%20.png)
 
 This slide uses a **stopwatch app** as an example to show how a high-level application eventually runs on hardware.
 
@@ -106,7 +106,7 @@ Hardware (chip layout)
 
 ## 3. Workshop outcome – the three parts
 
-![Workshop outcome](Workshop_outcome.png)
+![Workshop outcome](Workshop%20outcome.png)
 
 The assembler converts an assembly instruction such as `add x6, x10, x6` into binary. The workshop is split into three parts that follow this path to silicon.
 
@@ -124,7 +124,7 @@ The assembler converts an assembly instruction such as `add x6, x10, x6` into bi
 
 ## 4. Basic components of RISC-V code
 
-![Basic components of RISC-V code](basic_components_of_riscv_code.png)
+![Basic components of RISC-V code](basic%20components%20of%20riscv%20code.png)
 
 The lecture starts from the basics, using a **floating-point addition** program as the example. Its assembly listing is used to introduce the topics the course will cover.
 
