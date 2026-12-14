@@ -18,11 +18,11 @@ This class introduces the Application Binary Interface (ABI), the interface betw
 
 ![ABI representation](ABI%20representation.png)
 
-The first slide explains the idea with a building. The **building** has details such as bricks and a plumbing system, but its **users** only care about its appearance. The line between them is the **interface**. In the same way, an application (the user) only needs the interface to the system, not the hardware details.
+The idea of an interface can be understood with a building. The **building** has details such as bricks and a plumbing system, but its **users** only care about its appearance. The line between them is the **interface**. In the same way, an application (the user) only needs the interface to the system, not the hardware details.
 
 ![ABI flow](ABI%20flow.png)
 
-This slide shows where the ABI sits between an application and the hardware:
+The ABI sits between an application and the hardware, as the layers below show:
 
 ```
 Application Program (e.g. Email)
@@ -50,11 +50,11 @@ Hardware (RTL → chip layout)
 
 ![Little endian memory addressing](little%20endian%20memory%20addressing.png)
 
-A 64-bit value is held in a 64-bit register (`x0` – `x31`, `XLEN` = 64 for RV64) and stored in memory one byte at a time. The slide shows the 64-bit number `01110010 00011111 01001001 01001100 01011000 10001100 10111101 10111111` split into 8 bytes. **RISC-V uses the little-endian memory addressing system.**
+A 64-bit value is held in a 64-bit register (`x0` – `x31`, `XLEN` = 64 for RV64) and stored in memory one byte at a time. For example, the 64-bit number `01110010 00011111 01001001 01001100 01011000 10001100 10111101 10111111` is split into 8 bytes, one per memory address. **RISC-V uses the little-endian memory addressing system.**
 
 ![Double words](Double%20words.png)
 
-This slide labels the byte addresses:
+The byte addresses are labelled `m[0]` to `m[7]`:
 
 | Address | Content |
 |---------|---------|
@@ -97,13 +97,13 @@ sd   x8, 8(x23)
 
 ![Array M riscv representation](Array%20M%20riscv%20representation.png)
 
-This slide shows how `ld` is encoded as a 32-bit instruction with the fields `immediate`, `rs1`, `funct3`, `rd` and `opcode`.
+`ld` is encoded as a 32-bit instruction with the fields `immediate`, `rs1`, `funct3`, `rd` and `opcode`.
 
 **Add (`add`)**
 
 ![Add command](Add%20command.png)
 
-`add x8, x24, x8` adds `x24` and `x8` and writes the result to `x8`: `rd` = `x8`, `rs1` = `x24`, `rs2` = `x8`. The slide shows the encoding with `funct7`, `rs2`, `rs1`, `funct3`, `rd` and `opcode`.
+`add x8, x24, x8` adds `x24` and `x8` and writes the result to `x8`: `rd` = `x8`, `rs1` = `x24`, `rs2` = `x8`. It is encoded with the fields `funct7`, `rs2`, `rs1`, `funct3`, `rd` and `opcode`.
 
 **Store doubleword (`sd`)**
 
@@ -117,7 +117,7 @@ This slide shows how `ld` is encoded as a 32-bit instruction with the fields `im
 
 ![I, R and S type instructions](I%20R%20and%20S%20type%20instructions.png)
 
-This slide puts the three formats together. They are part of the **base integer instructions (RV64I)**, and the arrows show which fields of `sd` are constants and which are source registers.
+The three formats are shown together here. They are part of the **base integer instructions (RV64I)**, and the arrows show which fields of `sd` are constants and which are source registers.
 
 | Type | Example | Fields (bit positions) |
 |------|---------|------------------------|
