@@ -24,6 +24,15 @@ Learnt the Application Binary Interface (ABI): little-endian memory, the `ld`, `
 
 ---
 
+## Progress
+
+| Day | Topics | Status |
+|-----|--------|--------|
+| Day 1 | Intro, toolchain and Spike, signed and unsigned numbers | Done |
+| Day 2 | ABI, custom sum1ton algorithm, running on `picorv32` | Done |
+
+---
+
 ## Repository structure
 
 ```text
@@ -74,12 +83,3 @@ RISCV-ISA-and-GNU-Toolchain-Workshop
         ├── chmod and hex file.png
         └── picorv32 and testbench.png
 ```
-
----
-
-## Progress
-
-| Day | Topics | Status |
-|-----|--------|--------|
-| Day 1 | Intro, toolchain and Spike, signed and unsigned numbers | Done |
-| Day 2 | ABI, custom sum1ton algorithm, running on `picorv32` | Done |
