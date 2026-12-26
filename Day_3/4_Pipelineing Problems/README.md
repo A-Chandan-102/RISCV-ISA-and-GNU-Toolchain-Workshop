@@ -65,7 +65,7 @@ This is our answer to the question, written in Makerchip. We explain each part o
 
 ## 4. Counter and calculator in a pipeline
 
-![Counter and calculator in a pipeline slide](Counter%20and%20calculator%20in%20pipeline.png)
+![Counter and calculator in a pipeline slide](Exercise1.png)
 
 This is the instruction slide for the first exercise. It has three steps: put the calculator and the counter in stage `@1` of a `|calc` pipeline, check the log, the diagram and the waveform, and confirm the save.
 
@@ -78,7 +78,7 @@ This is the instruction slide for the first exercise. It has three steps: put th
 
 ## 5. Exercise 1: calculator and counter in Makerchip
 
-![Exercise 1 in Makerchip](Exercise1.png)
+![Exercise 1 in Makerchip](Counter%20and%20calculator%20in%20pipeline.png)
 
 Here we implemented the slide in Makerchip, so the code is our answer to exercise 1.
 
@@ -95,7 +95,7 @@ In the waveform, we can see that the counter goes up by one each cycle after res
 
 ## 6. Lab: 2-cycle calculator
 
-![2-cycle calculator slide](Exercise%202.png)
+![2-cycle calculator slide](exercise2.png)
 
 The slide explains why we need this: at high frequency, one calculation may not fit in a single cycle, so we might need to calculate only every other cycle. The numbered circles in the diagram match the numbered steps, so we explain each step.
 
@@ -110,7 +110,7 @@ The slide explains why we need this: at high frequency, one calculation may not 
 
 ## 7. Exercise 2: 2-cycle calculator in Makerchip
 
-![Exercise 2 in Makerchip](exercise2.png)
+![Exercise 2 in Makerchip](Exercise%202.png)
 
 This is our answer to the 2-cycle calculator lab. It starts from exercise 1, with the changes from the slide marked as comments in the code.
 
