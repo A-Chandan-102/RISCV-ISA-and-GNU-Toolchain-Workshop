@@ -61,13 +61,13 @@ This class covered logic gates, adders and multiplexers, and then built the same
 - Example opened: a ripple-carry adder built from full adder slices, with the waveform showing the operands and the result.
 - In TL-Verilog, signals start with `$` and hierarchy uses `/`.
 
-![Labs makerchip1](Labs%20makerchip1.png)
+![Labs_makerchip1](Labs_makerchip1.png)
 
 - **Lab 1** covered an inverter, boolean expressions (AND, OR, XOR), a vector addition (5-bit result to hold the carry) and muxes for a single bit and a 4-bit vector.
 - Inputs are not assigned, so Makerchip drives them with random values.
 - The waveform and diagram were used to verify each output.
 
-![Labs Combinational Calculator](Labs%20Combinational%20Calculator.png)
+![Labs_Combinational Calculator](Labs_Combinational%20Calculator.png)
 
 - **Combinational calculator:** sum, difference, product and quotient of two random 4-bit values are computed at the same time.
 - A 2-bit operation signal selects the output through a chained ternary: 0 sum, 1 difference, 2 product, 3 quotient.
