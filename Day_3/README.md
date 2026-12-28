@@ -3,4 +3,4 @@ From Day 3 onwards, **all labs are done in [Makerchip](https://www.makerchip.com
 
 Every lab code file carries a **name and roll number stamp** as comments at the top of the code, indicating proof of ownership. Example:
 
-![Name and roll number stamp example](Name%20and%20roll%20number%20stamp%20example.png)
+<img src="Name%20and%20roll%20number%20stamp%20example.png" alt="Name and roll number stamp example" width="400">
