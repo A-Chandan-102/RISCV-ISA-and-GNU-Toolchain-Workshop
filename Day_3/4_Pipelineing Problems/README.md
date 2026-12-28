@@ -6,7 +6,7 @@ This class is a follow-up of the pipelined logic class, but with more focus on l
 
 1. [Identifiers and types in TL-Verilog](#1-identifiers-and-types-in-tl-verilog)
 2. [Lab pipeline: the assignment question](#2-lab-pipeline-the-assignment-question)
-3. [Error condition assignment: our answer](#3-error-condition-assignment-our-answer)
+3. [Error condition assignment: solution](#3-error-condition-assignment-solution)
 4. [Counter and calculator in a pipeline](#4-counter-and-calculator-in-a-pipeline)
 5. [Exercise 1: calculator and counter in Makerchip](#5-exercise-1-calculator-and-counter-in-makerchip)
 6. [Lab: 2-cycle calculator](#6-lab-2-cycle-calculator)
@@ -42,11 +42,11 @@ This slide is the assignment question: "See if you can produce this". We have to
 
 ---
 
-## 3. Error condition assignment: our answer
+## 3. Error condition assignment: solution
 
 ![Error condition assignment in Makerchip](Error%20condition%20assignment.png)
 
-This is our answer to the question, written in Makerchip. We explain each part of the code in words.
+This is the solution to the question, written in Makerchip. Each part of the code is explained in words.
 
 | Part of the code | What it does |
 |------------------|--------------|
@@ -58,7 +58,7 @@ This is our answer to the question, written in Makerchip. We explain each part o
 | `*passed` and `*failed` | Makerchip's control signals. The simulation passes (ends) after more than 40 cycles, and `*failed` is held at 0 |
 
 - The error conditions (`$bad_input`, `$illegal_op`, `$over_flow` and `$div_by_zero`) are never assigned, exactly as the question says. In the diagram they appear as inputs (the `$r_` boxes) in the stage before they are used.
-- `$err1` is calculated in `@1` but used in `@3`, so it has to wait for two stages. We did not write anything for this. The empty `@2` box in the diagram carries it with a flip-flop, which is the implied flip-flop idea from the last class. The same happens for `$err2`, which passes through the empty `@4` and `@5` boxes before reaching `@6`.
+- `$err1` is calculated in `@1` but used in `@3`, so it has to wait for two stages. Nothing extra needs to be written for this. The empty `@2` box in the diagram carries it with a flip-flop, which is the implied flip-flop idea from the last class. The same happens for `$err2`, which passes through the empty `@4` and `@5` boxes before reaching `@6`.
 - The diagram matches the one in the question, so the answer is correct.
 
 ---
@@ -80,7 +80,7 @@ This is the instruction slide for the first exercise. It has three steps: put th
 
 ![Exercise 1 in Makerchip](Counter%20and%20calculator%20in%20pipeline.png)
 
-Here we implemented the slide in Makerchip, so the code is our answer to exercise 1.
+Here the slide is implemented in Makerchip, so the code is the solution to exercise 1.
 
 - `$reset = *reset` connects Makerchip's reset signal to a TL-Verilog signal. Everything in stage `@1` runs inside the `|calc` pipeline.
 - `$val1`, `$val2` and `$op` are our inputs. They are taken from the random signals Makerchip provides (`$rand1`, `$rand2` and `$rand3`), which gives us a different test input every cycle. The random values are narrow (4 bits for the values and 2 bits for the operation), so the upper bits of the 32-bit values are zero.
@@ -112,11 +112,11 @@ The slide explains why we need this: at high frequency, one calculation may not 
 
 ![Exercise 2 in Makerchip](Exercise%202.png)
 
-This is our answer to the 2-cycle calculator lab. It starts from exercise 1, with the changes from the slide marked as comments in the code.
+This is the solution to the 2-cycle calculator lab. It starts from exercise 1, with the changes from the slide marked as comments in the code.
 
 - **Feedback from 2 cycles earlier.** `$val1` now comes from `>>2$out` instead of a random input. So the output of one calculation becomes the first operand of the next one, two cycles later. `$val2` and `$op` still come from random inputs.
 - **Same four operations.** `$sum`, `$diff`, `$prod` and `$quot` are unchanged.
-- **Single-bit counter.** We replaced the counter with `$valid`, which is a 1-bit signal that is 0 in reset and otherwise adds 1 to its previous value (`>>1$valid`). With only one bit, it wraps around and toggles every cycle, so it is high every other cycle.
+- **Single-bit counter.** The counter is replaced with `$valid`, which is a 1-bit signal that is 0 in reset and otherwise adds 1 to its previous value (`>>1$valid`). With only one bit, it wraps around and toggles every cycle, so it is high every other cycle.
 - **Mux retimed to `@2`.** The `$out` mux is now under the `@2` stage marker. It outputs 0 when reset is high or `$valid` is low (`$reset || !$valid`), and otherwise selects the result by `$op` as before.
 
 In the waveform, `$valid` toggles every cycle and `@2$out` has a result only in the alternate cycles, with 0 in between. The diagram has the logic in `@1`, the mux in `@2` and the output going to `@3`, which matches the retimed design from the slide.
